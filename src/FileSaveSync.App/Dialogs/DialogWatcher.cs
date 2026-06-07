@@ -3,6 +3,7 @@ using FileSaveSync.Core;
 using FlaUI.Core;
 using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Definitions;
+using FlaUI.Core.Identifiers;
 using FlaUI.UIA3;
 
 namespace FileSaveSync.App.Dialogs;

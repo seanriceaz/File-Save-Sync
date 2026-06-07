@@ -2,6 +2,10 @@ using System.Diagnostics;
 using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Definitions;
 
+// WinForms is globally imported in this project, so disambiguate the UI-Automation
+// TextBox from System.Windows.Forms.TextBox.
+using TextBox = FlaUI.Core.AutomationElements.TextBox;
+
 namespace FileSaveSync.App.Dialogs;
 
 /// <summary>

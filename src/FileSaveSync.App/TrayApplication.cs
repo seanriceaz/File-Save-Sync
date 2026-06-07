@@ -148,7 +148,9 @@ public sealed class TrayApplication : IDisposable
 
     private static void OpenInExplorer(string? folder)
     {
-        if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder)) return;
+        if (string.IsNullOrWhiteSpace(folder)
+            || !SafePath.IsSafeLocalPath(folder)
+            || !Directory.Exists(folder)) return;
         try
         {
             Process.Start(new ProcessStartInfo("explorer.exe", $"\"{folder}\"")

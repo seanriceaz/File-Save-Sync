@@ -38,6 +38,15 @@ helper can redirect those dialogs with **zero plugins**.
 
 State lives in `%APPDATA%\FileSaveSync\state.json`; settings in `config.json`.
 
+## Install & run
+
+1. Download the latest `FileSaveSync-vX.Y.Z-win-x64.zip` from the
+   [Releases page](https://github.com/seanriceaz/file-save-sync/releases/latest).
+2. Unzip it anywhere and run `FileSaveSync.exe`. The build is **self-contained** — no
+   separate .NET install is required.
+3. A tray icon appears. Save into a folder from one app; the next app's Save/Open dialog
+   opens there automatically. Use **Run at startup** in the tray menu to launch it at login.
+
 ### Tracked apps (default)
 
 `photoshop.exe`, `illustrator.exe`, `indesign.exe`, `afterfx.exe`, `premiere pro.exe`,
@@ -93,8 +102,12 @@ tested.
 Releases are cut automatically: **merging a PR into `main` runs
 `.github/workflows/release.yml`**, which bumps the patch version from the latest `vX.Y.Z`
 tag, builds a self-contained single-file `win-x64` executable, and publishes a GitHub
-Release (with auto-generated notes) carrying the zipped artifact. You can also trigger it
-manually via *workflow_dispatch* with an explicit version.
+Release (with auto-generated notes) carrying the zipped artifact.
+
+Because the workflow triggers on PR merges, it does not fire for commits pushed straight
+to `main`. To cut the **first** release (or any ad-hoc build), run the *Release* workflow
+manually from the Actions tab via **workflow_dispatch** — leave the version blank to
+auto-bump, or enter an explicit version such as `0.1.0`.
 
 Download the latest build from the
 [Releases page](https://github.com/seanriceaz/file-save-sync/releases/latest).

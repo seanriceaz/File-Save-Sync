@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>FileSaveSync.App</RootNamespace>
+    <AssemblyName>FileSaveSync</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!-- Version is the source of truth for the in-app update check. CI overrides this
+         with the release tag via -p:Version=x.y.z when building release artifacts. -->
+    <Version>0.1.0</Version>
+
+    <!-- Allow the net8.0-windows app to compile on non-Windows CI/build hosts.
+         Runtime UI behavior still requires Windows. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FlaUI.Core" Version="4.0.0" />
+    <PackageReference Include="FlaUI.UIA3" Version="4.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FileSaveSync.Core\FileSaveSync.Core.csproj" />
+  </ItemGroup>
+
+</Project>
